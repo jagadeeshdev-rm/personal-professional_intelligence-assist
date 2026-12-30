@@ -1,0 +1,24 @@
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["migrations", ".venv", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S"]
+ignore = ["S101", "E501", "DJ008", "DJ012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B017", "E702"]
+"conftest.py" = ["S105"]
+"apps/integrations/adapters/google.py" = ["S105"]  # token endpoint URL, not a secret
+"config/settings.py" = ["S105"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+markers = [
+    "privacy: release-blocking privacy suite (spec 19.1)",
+]

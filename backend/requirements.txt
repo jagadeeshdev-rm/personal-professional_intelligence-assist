@@ -1,0 +1,25 @@
+# Runtime
+Django>=5.2,<5.3
+djangorestframework>=3.16
+drf-spectacular>=0.28
+mysqlclient>=2.2
+python-decouple>=3.8
+cryptography>=44
+django-cors-headers>=4.7
+celery>=5.4
+redis>=5
+requests>=2.32
+msal>=1.31
+pydantic>=2.7
+qdrant-client>=1.9
+
+# Dev / test
+pytest>=8
+pytest-django>=4.9
+factory-boy>=3.3
+ruff>=0.8
+pre-commit>=4
+responses>=0.25
+
+pypdf>=5
+python-docx>=1.1
